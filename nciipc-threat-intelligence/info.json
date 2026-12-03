@@ -23,8 +23,8 @@
                 "visible": true,
                 "editable": true,
                 "value": "",
-                "description": "Base URL of the NCIIPC MISP server.",
-                "tooltip": "Base URL of the NCIIPC MISP server."
+                "description": "Specify the base URL of the NCIIPC MISP server.",
+                "tooltip": "Specify the base URL of the NCIIPC MISP server."
             },
             {
                 "title": "API Key",
@@ -34,8 +34,8 @@
                 "visible": true,
                 "editable": true,
                 "value": null,
-                "description": "Static API Key from the NCIIPC MISP portal.",
-                "tooltip": "Static API Key from the NCIIPC MISP portal."
+                "description": "SEnter the API key generated in the NCIIPC MISP portal. The connector uses this key to authenticate API requests.",
+                "tooltip": "Enter the API key generated in the NCIIPC MISP portal. The connector uses this key to authenticate API requests."
             },
             {
                 "title": "Verify SSL",
@@ -45,8 +45,8 @@
                 "visible": true,
                 "editable": true,
                 "value": false,
-                "description": "Specifies whether to verify the SSL certificate of the NCIIPC server.",
-                "tooltip": "Specifies whether to verify the SSL certificate of the NCIIPC server."
+                "description": "Specifies whether the SSL certificate for the server is to be verified or not. By default, this option is set as True.",
+                "tooltip": "Specifies whether the SSL certificate for the server is to be verified or not. By default, this option is set as True."
             }
         ]
     },
@@ -55,7 +55,7 @@
             "title": "Fetch Indicators",
             "operation": "fetch_indicators",
             "annotation": "fetch_indicators",
-            "description": "Fetches threat indicators from NCIIPC using MISP restSearch API. Supports multiple output formats including JSON, CSV, and XML.",
+            "description": "Retrieves threat indicators from NCIIPC using the MISP restSearch API. Supports multiple output formats including JSON, CSV, and XML.",
             "parameters": [
                 {
                     "title": "Return Format",
@@ -65,8 +65,8 @@
                     "visible": true,
                     "editable": true,
                     "value": "json",
-                    "description": "Format of the response data.",
-                    "tooltip": "Format of the response data.",
+                    "description": "Select the format of the returned data. Options available are: json, csv, or xml.",
+                    "tooltip": "Select the format of the returned data. Options available are: json, csv, or xml.",
                     "options": [
                         "json",
                         "csv",
@@ -81,8 +81,8 @@
                     "visible": true,
                     "editable": true,
                     "value": "",
-                    "description": "Examples: 2d for last 2 days, 1m for last 1 month.",
-                    "tooltip": "Examples: 2d for last 2 days, 1m for last 1 month."
+                    "description": "Specify the time range for retrieving events. For example, 2d represents the last 2 days, and 1m represents the last month.",
+                    "tooltip": "Specify the time range for retrieving events. For example, 2d represents the last 2 days, and 1m represents the last month."
                 },
                 {
                     "title": "Published",
@@ -92,8 +92,8 @@
                     "visible": true,
                     "editable": true,
                     "value": "1",
-                    "description": "Filter by published status. 1 returns only published events. 0 returns only unpublished events. Default is 1.",
-                    "tooltip": "Filter by published status. 1 returns only published events. 0 returns only unpublished events. Default is 1.",
+                    "description": "(Optional) Filter for event publication status. Retain 1 (default) to retrieve published events or select 0 to retrieve unpublished events",
+                    "tooltip": "(Optional) Filter for event publication status. Retain 1 (default) to retrieve published events or select 0 to retrieve unpublished events",
                     "options": [
                         "1",
                         "0"
@@ -107,7 +107,7 @@
             "title": "Fetch Attributes",
             "operation": "fetch_attributes",
             "annotation": "fetch_attributes",
-            "description": "Fetches individual IOC attributes from NCIIPC MISP using attribute-level search.",
+            "description": "Retrieves individual indicators of compromise (IOCs) from NCIIPC MISP using attribute-level searches.",
             "parameters": [
                 {
                     "title": "Return Format",
@@ -117,8 +117,8 @@
                     "visible": true,
                     "editable": true,
                     "value": "json",
-                    "description": "Format of the response data.",
-                    "tooltip": "Format of the response data.",
+                    "description": "Select the format of the returned data. Options available are: json, csv, or xml.",
+                    "tooltip": "Select the format of the returned data. Options available are: json, csv, or xml.",
                     "options": [
                         "json",
                         "csv"
@@ -132,8 +132,8 @@
                     "visible": true,
                     "editable": true,
                     "value": "",
-                    "description": "Examples: 2d, 7d, 1m.",
-                    "tooltip": "Examples: 2d, 7d, 1m."
+                    "description": "Specify the time range for filtering results. For example, 2d represents the last 2 days,7d represents the last 7 days, and 1m represents the last month.",
+                    "tooltip": "Specify the time range for filtering results. For example, 2d represents the last 2 days,7d represents the last 7 days, and 1m represents the last month."
                 },
                 {
                     "title": "Value",
@@ -143,8 +143,8 @@
                     "visible": true,
                     "editable": true,
                     "value": "",
-                    "description": "Search for a specific IOC value.",
-                    "tooltip": "Search for a specific IOC value."
+                    "description": "Specify the indicator of compromise (IOC) value to use when searching attributes.",
+                    "tooltip": "Specify the indicator of compromise (IOC) value to use when searching attributes."
                 },
                 {
                     "title": "Published",
@@ -154,8 +154,8 @@
                     "visible": true,
                     "editable": true,
                     "value": "1",
-                    "description": "Filter by published status. Default is 1 for published only.",
-                    "tooltip": "Filter by published status. Default is 1 for published only.",
+                    "description": "(Optional) Filter for event publication status. Retain 1 (default) to retrieve published events or select 0 to retrieve unpublished events.",
+                    "tooltip": "(Optional) Filter for event publication status. Retain 1 (default) to retrieve published events or select 0 to retrieve unpublished events.",
                     "options": [
                         "1",
                         "0"
@@ -169,7 +169,7 @@
             "title": "Get Event by ID",
             "operation": "get_event_by_id",
             "annotation": "get_event_by_id",
-            "description": "Fetches full details of a specific MISP threat event by its event ID.",
+            "description": "Retrieves details of a specific MISP threat event using its event ID.",
             "parameters": [
                 {
                     "title": "Event ID",
@@ -179,8 +179,8 @@
                     "visible": true,
                     "editable": true,
                     "value": "",
-                    "description": "MISP event ID to retrieve.",
-                    "tooltip": "MISP event ID to retrieve."
+                    "description": "Specify the unique identifier used to retrieve MISP event details.",
+                    "tooltip": "Specify the unique identifier used to retrieve MISP event details."
                 }
             ],
             "output_schema": {},
